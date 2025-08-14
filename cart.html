@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your Cart | Luxe Couture</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Montserrat:wght@300;400;500&display=swap');
+
+  :root {
+    --gold: #d4af37;
+    --ivory: #fffff0;
+    --charcoal: #333333;
+    --soft-gray: #f5f5f5;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--soft-gray);
+    color: var(--charcoal);
+  }
+
+  .luxe-heading {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+  }
+
+  .product-card {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  }
+
+  .quantity-btn {
+    transition: all 0.2s ease;
+    width: 30px;
+    height: 30px;
+  }
+
+  .quantity-btn:hover {
+    background-color: var(--gold);
+    color: white;
+  }
+
+  .remove-btn:hover {
+    color: #b22222;
+  }
+
+  .checkout-btn {
+    background: linear-gradient(to right, var(--gold), #f4d03f);
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+  }
+
+  .checkout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+  }
+
+  .empty-cart-icon {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .cart-summary {
+      margin-top: 2rem;
+    }
+  }
+</style>
+</head>
+<body class="min-h-screen">
+  <!-- Navigation Placeholder -->
+  <nav class="bg-white shadow-sm py-4 px-6">
+    <div class="container mx-auto flex justify-between items-center">
+      <a href="#" class="text-2xl luxe-heading text-var(--charcoal)">ÉCLAT</a>
+      <div class="flex items-center space-x-6">
+        <a href="home.html" class="hover:text-var(--gold) transition">Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl md:text-4xl luxe-heading mb-8 text-center">Your Shopping Bag</h1>
+
+    <!-- Cart Content -->
+    <div class="flex flex-col lg:flex-row gap-8">
+      <!-- Cart Items -->
+      <div class="lg:w-2/3 bg-white rounded-lg shadow-sm overflow-hidden">
+        <div id="cartItems"></div>
+
+        <!-- Empty Cart State (Hidden by default) -->
+        <div
+          id="emptyCart"
+          class="hidden py-12 flex flex-col items-center justify-center"
+        >
+          <div class="empty-cart-icon mb-6 text-gray-300">
+            <i class="fas fa-shopping-bag text-7xl"></i>
+          </div>
+          <h3 class="text-xl luxe-heading mb-2">Your Bag is Empty</h3>
+          <p class="text-gray-600 mb-6 max-w-md text-center">
+            Discover our latest collections and find something special.
+          </p>
+          <a
+            href="home.html"
+            class="px-8 py-3 border border-black rounded hover:bg-black hover:text-white transition"
+            >Continue Shopping</a
+          >
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="lg:w-1/3">
+        <div class="bg-white rounded-lg shadow-sm p-6 sticky top-8">
+          <h2 class="text-xl luxe-heading mb-6 border-b pb-2">Order Summary</h2>
+          <div class="space-y-4 mb-6">
+            <div class="flex justify-between">
+              <span>Subtotal</span>
+              <span class="order-subtotal">R0.00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Shipping</span>
+              <span class="text-green-600">Free</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Estimated Tax</span>
+              <span class="order-tax">$0.00</span>
+            </div>
+          </div>
+          <div class="flex justify-between border-t pt-4 mb-6">
+            <span class="font-medium">Total</span>
+            <span class="order-total text-xl luxe-heading">$0.00</span>
+          </div>
+          <button
+            class="checkout-btn w-full py-4 text-white rounded font-medium uppercase"
+          >
+            Proceed to Checkout
+          </button>
+          <p class="text-center text-gray-500 mt-4 text-sm">
+            Or
+            <button
+              id="continueShopping"
+              class="text-black hover:text-var(--gold) underline"
+            >
+              Continue Shopping
+            </button>
+          </p>
+          <div class="mt-6 pt-6 border-t">
+            <p class="text-gray-600 text-sm mb-2">We offer free returns within 30 days</p>
+            <p class="text-gray-600 text-sm">Items ship within 2 business days</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Placeholder -->
+  <footer class="bg-black text-white py-12">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl luxe-heading mb-4">ÉCLAT</h3>
+          <p class="text-gray-400">Curated luxury for the discerning client.</p>
+        </div>
+        <div>
+          <h4 class="luxe-heading mb-4">Shop</h4>
+          <ul class="space-y-2">
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white transition"
+                >New Arrivals</a
+              >
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white transition"
+                >Bestsellers</a
+              >
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white transition"
+                >Collections</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="luxe-heading mb-4">Information</h4>
+          <ul class="space-y-2">
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white transition"
+                >About Us</a
+              >
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white transition"
+                >Shipping & Returns</a
+              >
+            </li>
+            <li>
+              <a href="#" class="text-gray-400 hover:text-white transition"
+                >Privacy Policy</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="luxe-heading mb-4">Connect</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" class="text-gray-400 hover:text-white transition"
+              ><i class="fab fa-pinterest"></i
+            ></a>
+            <a href="#" class="text-gray-400 hover:text-white transition"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+          </div>
+          <p class="mt-4 text-gray-400">Subscribe to our newsletter</p>
+          <div class="mt-2 flex">
+            <input
+              type="email"
+              placeholder="Your email"
+              class="px-3 py-2 text-black w-full"
+            />
+            <button class="bg-white text-black px-3">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-8 pt-8 text-gray-400 text-sm">
+        <p>© 2023 Luxe Couture. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const cartItemsEl = document.getElementById('cartItems');
+      const emptyCartEl = document.getElementById('emptyCart');
+      const subtotalEl = document.querySelector('.order-subtotal');
+      const totalEl = document.querySelector('.order-total');
+      const estimatedTaxEl = document.querySelector('.order-tax');
+      const continueBtn = document.getElementById('continueShopping');
+
+      // Load cart from localStorage or empty array
+      let cart = JSON.parse(localStorage.getItem('luxeCart')) || [];
+
+      function formatPrice(num) {
+        return '$' + num.toFixed(2);
+      }
+
+      function saveCart() {
+        localStorage.setItem('luxeCart', JSON.stringify(cart));
+      }
+
+      function updateSummary() {
+        let subtotal = 0;
+        cart.forEach((item) => {
+          subtotal += item.price * item.quantity;
+        });
+        const tax = subtotal * 0.07; // 7% tax example
+        const total = subtotal + tax;
+
+        subtotalEl.textContent = formatPrice(subtotal);
+        estimatedTaxEl.textContent = formatPrice(tax);
+        totalEl.textContent = formatPrice(total);
+      }
+
+      function renderCart() {
+        cartItemsEl.innerHTML = '';
+
+        if (cart.length === 0) {
+          cartItemsEl.style.display = 'none';
+          emptyCartEl.classList.remove('hidden');
+          emptyCartEl.classList.add('flex');
+          updateSummary();
+          return;
+        }
+
+        cartItemsEl.style.display = 'block';
+        emptyCartEl.classList.add('hidden');
+        emptyCartEl.classList.remove('flex');
+
+        cart.forEach((item, index) => {
+          const itemEl = document.createElement('div');
+          itemEl.className =
+            'product-card flex p-4 border-b items-center justify-between';
+
+          itemEl.innerHTML = `
+            <div class="flex items-center space-x-6">
+              <img src="${item.image}" alt="${item.name}" class="w-24 h-32 object-cover rounded" />
+              <div>
+                <h3 class="luxe-heading text-lg">${item.name}</h3>
+                <p class="text-gray-700 mt-1">${formatPrice(item.price)}</p>
+                <div class="mt-3 flex items-center space-x-2">
+                  <button class="quantity-btn bg-gray-200 rounded px-2" data-action="decrease" aria-label="Decrease quantity">-</button>
+                  <span class="quantity text-lg font-semibold">${item.quantity}</span>
+                  <button class="quantity-btn bg-gray-200 rounded px-2" data-action="increase" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+            <button class="remove-btn text-red-600 hover:text-red-800 ml-6" aria-label="Remove item">
+              <i class="fas fa-trash"></i>
+            </button>
+          `;
+
+          // Quantity buttons
+          const increaseBtn = itemEl.querySelector(
+            'button[data-action="increase"]'
+          );
+          const decreaseBtn = itemEl.querySelector(
+            'button[data-action="decrease"]'
+          );
+          const quantityDisplay = itemEl.querySelector('.quantity');
+          const removeBtn = itemEl.querySelector('.remove-btn');
+
+          increaseBtn.addEventListener('click', () => {
+            item.quantity++;
+            quantityDisplay.textContent = item.quantity;
+            saveCart();
+            updateSummary();
+          });
+
+          decreaseBtn.addEventListener('click', () => {
+            if (item.quantity > 1) {
+              item.quantity--;
+              quantityDisplay.textContent = item.quantity;
+              saveCart();
+              updateSummary();
+            }
+          });
+
+          removeBtn.addEventListener('click', () => {
+            cart.splice(index, 1);
+            saveCart();
+            renderCart();
+          });
+
+          cartItemsEl.appendChild(itemEl);
+        });
+
+        updateSummary();
+      }
+
+      continueBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = 'home.html'; // Change to your shopping page URL
+      });
+
+      renderCart();
+    });
+  </script>
+</body>
+</html>

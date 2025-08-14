@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉCLAT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;700&family=Montserrat:wght@300;400;500;700&display=swap">
+    <style>
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            color: #333;
+            background-color: #fafafa;
+            scroll-behavior: smooth;
+        }
+        .sans-serif {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .text-gold {
+            color: #d4af37;
+        }
+        .border-gold {
+            border-color: #d4af37;
+        }
+        .bg-gold {
+            background-color: #d4af37;
+        }
+        .bg-dark {
+            background-color: #1a1a1a;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('pexels-cottonbro-8441552.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-gold tracking-wider">ÉCLAT</a>
+            <div class="hidden md:flex space-x-10">
+                <a href="home.html" class="text-gray-700 hover:text-gold transition">Home</a>
+              </div>
+            <button class="md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center justify-center text-white">
+        <div class="text-center px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">Boutique’s Choice</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Exquisite accessories crafted with unparalleled attention to detail</p>
+            <a href="#collections" class="bg-gold text-white px-8 py-3 inline-block uppercase tracking-wider font-semibold sans-serif transition hover:bg-opacity-90">Explore</a>
+        </div>
+    </section>
+
+    <section id="collections" class="py-20 container mx-auto px-6">
+        <h2 class="text-3xl md:text-4xl text-center mb-16">Our Collections</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                <div class="relative overflow-hidden h-64">
+                    <img src="OIP (6).webp" alt="Luxury jewelry collection featuring gold necklaces with diamond accents displayed on black velvet" class="w-full h-full object-cover transition duration-500 hover:scale-110"/>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Stripped Dress</h3>
+                    <p class="text-gray-600 mb-4">Effortlessly chic, this striped dress is a timeless addition to any wardrobe. Crafted from lightweight, breathable fabric, it features a flattering silhouette with a modern stripe pattern that elongates the figure</p>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                <div class="relative overflow-hidden h-64">
+                    <img src="Beaumontorganic648c278e63c700648c278e63ffd.15453495648c278e63ffd.webp" alt="Luxury watches with rose gold cases and crocodile leather straps arranged on marble surface" class="w-full h-full object-cover transition duration-500 hover:scale-110"  />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">All Linean Dress</h3>
+                    <p class="text-gray-600 mb-4">Breezy, elegant, and effortlessly stylish — this linen dress is your go-to piece for warm-weather days. Made from 100% breathable linen</p>
+                </div>
+            </div>
+
+             <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                <div class="relative overflow-hidden h-64">
+                    <img src="Peruzzi12jan231694_d8f4f314-195b-496a-a569-bf97e4be771c.webp" alt="Premium leather handbags and wallets in rich brown tones with gold hardware details" class="w-full h-full object-cover transition duration-500 hover:scale-110" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Dress NZ</h3>
+                    <p class="text-gray-600 mb-4">Light, airy, and effortlessly feminine — this dress is designed for easy days and sunshine-filled moments. Crafted from soft, breathable fabric, it offers a relaxed fit that moves with you</p>
+                </div>
+            </div>
+
+             <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                <div class="relative overflow-hidden h-64">
+                    <img src="OIP (7).webp" alt="Luxury silk scarves with intricate patterns and golden threads draped artistically" class="w-full h-full object-cover transition duration-500 hover:scale-110" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Pretty in Pink</h3>
+                    <p class="text-gray-600 mb-4">Crafted from high-quality fabric with a sleek finish, the suit features a structured blazer and matching trousers that combine feminine charm with power dressing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gray-100 py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl mb-4">Fan Favourites</h2>
+                <p class="text-gold text-lg">Curated selections of our most exquisite items</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                 <div class="bg-white p-6 flex flex-col items-center text-center">
+                    <div class="w-full mb-6 h-96">
+                        <img src="il_fullxfull.2334141669_faqz.webp" alt="18k gold necklace with rare white diamonds in floral pattern on black velvet background" class="w-full h-full object-contain"/>
+                    </div>
+                    <h3 class="text-2xl font-medium mb-2">
+Burgundy Linen Pants Wide Leg Pants High Waist Pants</h3>
+                    <p class="text-gray-600 mb-4">Effortlessly elegant and endlessly versatile, these burgundy linen pants are a wardrobe staple for refined, modern dressing</p>
+                    <span class="text-gold text-xl font-semibold">R1,500</span>
+                    <a href="#" class="mt-6 bg-dark text-white px-6 py-2 block w-full max-w-xs mx-auto sans-serif uppercase tracking-wider text-sm hover:bg-opacity-90 transition">Add to Cart</a>
+                </div>
+
+                 <div class="bg-white p-6 flex flex-col items-center text-center">
+                    <div class="w-full mb-6 h-96">
+                        <img src="22104-T1033-T3162_6_3f2144b6-bfac-4ca0-834a-841510cdea99.webp" alt="Platinum automatic watch with moon phase complication and alligator leather strap" class="w-full h-full object-contain" />
+                    </div>
+                    <h3 class="text-2xl font-medium mb-2">Bomber Jacket</h3>
+                    <p class="text-gray-600 mb-4">A timeless classic with a modern edge, this bomber jacket blends effortless cool with refined tailoring. Crafted for both structure and comfort, it features a sleek silhouette</p>
+                    <span class="text-gold text-xl font-semibold">R500</span>
+                    <a href="#" class="mt-6 bg-dark text-white px-6 py-2 block w-full max-w-xs mx-auto sans-serif uppercase tracking-wider text-sm hover:bg-opacity-90 transition">Add to Cart</a>
+                </div>
+
+                <div class="bg-white p-6 flex flex-col items-center text-center">
+                    <div class="w-full mb-6 h-96">
+                        <img src="OIP (8).webp" alt="Hand-stitched Italian leather tote bag in deep burgundy with gold hardware details" class="w-full h-full object-contain"/>
+                    </div>
+                    <h3 class="text-2xl font-medium mb-2">Plaid Patterned Top</h3>
+                    <p class="text-gray-600 mb-4">Crafted from lightweight, breathable fabric, it features a flattering cut that transitions seamlessly from day to night.</p>
+                    <span class="text-gold text-xl font-semibold">R4,200</span>
+                    <a href="#" class="mt-6 bg-dark text-white px-6 py-2 block w-full max-w-xs mx-auto sans-serif uppercase tracking-wider text-sm hover:bg-opacity-90 transition">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     
+
+    <!-- Newsletter -->
+    <section class="bg-dark text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl mb-6">Join Our World</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Subscribe to receive updates on new collections, private viewings, and exclusive events</p>
+            <form class="max-w-lg mx-auto flex flex-col sm:flex-row gap-4">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 text-gray-800 rounded-md sans-serif focus:outline-none focus:ring-2 focus:ring-gold" />
+                <button type="submit" class="bg-gold text-white px-6 py-3 uppercase tracking-wider font-semibold sans-serif rounded-md hover:bg-opacity-90 transition">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">ÉLÉGANCE</h3>
+                    <p class="text-gray-400">Curating exceptional luxury since 1952</p>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4 sans-serif uppercase text-sm tracking-wider">Collections</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Jewelry</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Watches</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Leather Goods</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Silk Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4 sans-serif uppercase text-sm tracking-wider">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Our Story</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Artisans</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4 sans-serif uppercase text-sm tracking-wider">Boutiques</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Paris</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">New York</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Tokyo</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Dubai</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2025 ÉCLAT. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for mobile menu toggle could be added here
+        document.addEventListener('DOMContentLoaded', function() {
+            // Image lazy loading intersection observer
+            const lazyImages = [].slice.call(document.querySelectorAll('img[loading="lazy"]'));
+            
+            if ('IntersectionObserver' in window) {
+                let lazyImageObserver = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            let lazyImage = entry.target;
+                            lazyImage.src = lazyImage.dataset.src;
+                            lazyImageObserver.unobserve(lazyImage);
+                        }
+                    });
+                });
+
+                lazyImages.forEach(function(lazyImage) {
+                    lazyImageObserver.observe(lazyImage);
+                });
+            }
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

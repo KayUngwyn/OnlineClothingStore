@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLÉGANCE | Luxury Accessories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;700&family=Montserrat:wght@300;400;500;700&display=swap">
+    <style>
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            color: #333;
+            background-color: #fafafa;
+            scroll-behavior: smooth;
+        }
+        .sans-serif {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .text-gold {
+            color: #d4af37;
+        }
+        .border-gold {
+            border-color: #d4af37;
+        }
+        .bg-gold {
+            background-color: #d4af37;
+        }
+        .bg-dark {
+            background-color: #1a1a1a;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('pexels-ari-roberts-101154701-9637586.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-gold tracking-wider"> ÉCLAT</a>
+            <div class="hidden md:flex space-x-10">
+                <a href="home.html" class="text-gray-700 hover:text-gold transition">Home</a>
+              </div>
+            <button class="md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center justify-center text-white">
+        <div class="text-center px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">Timeless Luxury</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Exquisite accessories crafted with unparalleled attention to detail</p>
+            <a href="#collections" class="bg-gold text-white px-8 py-3 inline-block uppercase tracking-wider font-semibold sans-serif transition hover:bg-opacity-90">Explore</a>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section id="collections" class="py-20 container mx-auto px-6">
+        <h2 class="text-3xl md:text-4xl text-center mb-16">Our Collections</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Jewelry Collection -->
+            <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                <div class="relative overflow-hidden h-64">
+                    <img src="part-female-face-beautiful-golden-jewelry-body-bright-make-up-posing-studio-77913520.webp" alt="Luxury jewelry collection featuring gold necklaces with diamond accents displayed on black velvet" class="w-full h-full object-cover transition duration-500 hover:scale-110"/>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Exceptional Jewelry</h3>
+                    <p class="text-gray-600 mb-4">Handcrafted pieces that redefine elegance</p>
+                </div>
+            </div>
+
+            <!-- Watches Collection -->
+            <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                <div class="relative overflow-hidden h-64">
+                    <img src="1-2.jpg" alt="Luxury watches with rose gold cases and crocodile leather straps arranged on marble surface" class="w-full h-full object-cover transition duration-500 hover:scale-110"  />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Timeless Watches</h3>
+                    <p class="text-gray-600 mb-4">Precision meets craftsmanship</p>
+                </div>
+            </div>
+
+            <!-- Leather Goods -->
+            <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                <div class="relative overflow-hidden h-64">
+                    <img src="OIP.webp" alt="Premium leather handbags and wallets in rich brown tones with gold hardware details" class="w-full h-full object-cover transition duration-500 hover:scale-110" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Leather Goods</h3>
+                    <p class="text-gray-600 mb-4">The finest Italian leathers crafted to perfection</p>
+                </div>
+            </div>
+
+            <!-- Silk Accessories -->
+            <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-500">
+                <div class="relative overflow-hidden h-64">
+                    <img src="OIP (1).webp" alt="Luxury silk scarves with intricate patterns and golden threads draped artistically" class="w-full h-full object-cover transition duration-500 hover:scale-110" />
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Silk Accessories</h3>
+                    <p class="text-gray-600 mb-4">Hand-rolled edges, pure silk, crafted in France</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="bg-gray-100 py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl mb-4">Featured Pieces</h2>
+                <p class="text-gold text-lg">Curated selections of our most exquisite items</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Signature Necklace -->
+                <div class="bg-white p-6 flex flex-col items-center text-center">
+                    <div class="w-full mb-6 h-96">
+                        <img src="OIP (2).webp" alt="18k gold necklace with rare white diamonds in floral pattern on black velvet background" class="w-full h-full object-contain"/>
+                    </div>
+                    <h3 class="text-2xl font-medium mb-2">Signature Diamond Necklace</h3>
+                    <p class="text-gray-600 mb-4">Handcrafted by our master jewelers in Paris</p>
+                    <span class="text-gold text-xl font-semibold">R24,500</span>
+                    <a href="#" class="mt-6 bg-dark text-white px-6 py-2 block w-full max-w-xs mx-auto sans-serif uppercase tracking-wider text-sm hover:bg-opacity-90 transition">Add to Cart</a>
+                </div>
+
+                <!-- Limited Edition Watch -->
+                <div class="bg-white p-6 flex flex-col items-center text-center">
+                    <div class="w-full mb-6 h-96">
+                        <img src="52977691105_973599436b_c.jpg" alt="Platinum automatic watch with moon phase complication and alligator leather strap" class="w-full h-full object-contain" />
+                    </div>
+                    <h3 class="text-2xl font-medium mb-2">Platinum Moonphase Watch</h3>
+                    <p class="text-gray-600 mb-4">Limited edition of 10 pieces worldwide</p>
+                    <span class="text-gold text-xl font-semibold">R89,000</span>
+                    <a href="#" class="mt-6 bg-dark text-white px-6 py-2 block w-full max-w-xs mx-auto sans-serif uppercase tracking-wider text-sm hover:bg-opacity-90 transition">Add to Cart</a>
+                </div>
+
+                <!-- Italian Leather Tote -->
+                <div class="bg-white p-6 flex flex-col items-center text-center">
+                    <div class="w-full mb-6 h-96">
+                        <img src="OIP (3).webp" alt="Hand-stitched Italian leather tote bag in deep burgundy with gold hardware details" class="w-full h-full object-contain"/>
+                    </div>
+                    <h3 class="text-2xl font-medium mb-2">Italian Leather Tote</h3>
+                    <p class="text-gray-600 mb-4">Handmade in Florence with the finest leathers</p>
+                    <span class="text-gold text-xl font-semibold">R4,200</span>
+                    <a href="#" class="mt-6 bg-dark text-white px-6 py-2 block w-full max-w-xs mx-auto sans-serif uppercase tracking-wider text-sm hover:bg-opacity-90 transition">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Heritage -->
+    <section class="py-20 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                <img src="b29b14a63f7f6c1b5cdc90b892095bfd.jpg" alt="Elegant boutique interior with crystal chandeliers and glass displays of luxury goods" class="w-full object-cover rounded-lg shadow-lg"/>
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-3xl md:text-4xl mb-6">A Legacy of Excellence</h2>
+                <p class="text-gray-600 mb-4">Founded in 1952, ÉCLAT has established itself as a purveyor of the finest luxury accessories worldwide. Each piece in our collection represents the pinnacle of craftsmanship.</p>
+                <p class="text-gray-600 mb-6">Our artisans dedicate hundreds of hours to perfecting every detail, from the precise setting of each diamond to the careful stitching of our leather goods.</p>
+                <a href="#" class="border border-gold text-gold px-8 py-3 inline-block uppercase tracking-wider font-semibold sans-serif transition hover:bg-gold hover:text-white">Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="bg-dark text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl mb-6">Join Our World</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Subscribe to receive updates on new collections, private viewings, and exclusive events</p>
+            <form class="max-w-lg mx-auto flex flex-col sm:flex-row gap-4">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 text-gray-800 rounded-md sans-serif focus:outline-none focus:ring-2 focus:ring-gold" />
+                <button type="submit" class="bg-gold text-white px-6 py-3 uppercase tracking-wider font-semibold sans-serif rounded-md hover:bg-opacity-90 transition">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">ÉLÉGANCE</h3>
+                    <p class="text-gray-400">Curating exceptional luxury since 1952</p>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4 sans-serif uppercase text-sm tracking-wider">Collections</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Jewelry</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Watches</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Leather Goods</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Silk Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4 sans-serif uppercase text-sm tracking-wider">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Our Story</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Artisans</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Sustainability</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-medium mb-4 sans-serif uppercase text-sm tracking-wider">Boutiques</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Paris</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">New York</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Tokyo</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Dubai</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2025 ÉCLAT. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for mobile menu toggle could be added here
+        document.addEventListener('DOMContentLoaded', function() {
+            // Image lazy loading intersection observer
+            const lazyImages = [].slice.call(document.querySelectorAll('img[loading="lazy"]'));
+            
+            if ('IntersectionObserver' in window) {
+                let lazyImageObserver = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            let lazyImage = entry.target;
+                            lazyImage.src = lazyImage.dataset.src;
+                            lazyImageObserver.unobserve(lazyImage);
+                        }
+                    });
+                });
+
+                lazyImages.forEach(function(lazyImage) {
+                    lazyImageObserver.observe(lazyImage);
+                });
+            }
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

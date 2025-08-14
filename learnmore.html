@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éclat | Discover Luxury</title>
+    <style>
+        /* Base styles with elegant typography */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:wght@300;400;500&display=swap');
+        
+        :root {
+            --primary-color: #3d3d3d;
+            --secondary-color: #c0a580;
+            --accent-color: #e8d9c5;
+            --light-color: #f9f6f1;
+            --dark-color: #1a1a1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            background-color: var(--light-color);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+        }
+        
+        .italic {
+            font-style: italic;
+        }
+        
+        .text-secondary {
+            color: var(--secondary-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header styles */
+        header {
+            padding: 2rem 0;
+            text-align: center;
+            background-color: var(--light-color);
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-style: italic;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        
+        /* Hero section */
+        .hero {
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 4rem;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(26, 26, 26, 0.9), transparent);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        /* Section styles */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--accent-color);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .image-column img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Values section */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        /* Testimonials */
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-slide {
+            display: none;
+            padding: 2rem;
+            text-align: center;
+            animation: fade 1s ease;
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .testimonial-text:before,
+        .testimonial-text:after {
+            content: '"';
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            line-height: 0;
+            position: relative;
+            top: 1rem;
+        }
+        
+        .testimonial-author {
+            font-weight: 500;
+        }
+        
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-link {
+            color: var(--light-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--secondary-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Animations */
+        @keyframes fade {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="home.html" class="logo">Éclat</a>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <img src="pexels-19x14-8527441.jpg" alt="Luxury boutique interior of Éclat with elegant display cases showcasing high-end fashion and accessories under soft lighting" class="hero-image">
+        <div class="hero-content">
+            <div class="container">
+                <h1>Discover <span class="text-secondary">Éclat</span></h1>
+                <p class="italic">Where elegance meets exclusivity</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="container">
+        <div class="two-column">
+            <div>
+                <h2>Our <span class="text-secondary">Story</span></h2>
+                <p>Founded in 2010, Éclat emerged from a simple yet powerful vision: to create a sanctuary of sophisticated style where discerning clients could discover carefully curated fashion that transcends trends.</p>
+                <p class="italic">Our name, meaning "brilliance" in French, reflects our commitment to helping you radiate confidence through expertly selected pieces that tell your unique story.</p>
+                <p>What began as a single atelier in Paris has grown into a globally recognized haven for those who appreciate the art of dressing well, while maintaining the personalized service of a family-owned establishment.</p>
+            </div>
+            <div class="image-column">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ef9ab7f5-83ff-4e7b-a5e9-8ba1ec93cd21.png" alt="Elegant founder of Éclat boutique standing in front of the store wearing a tailored suit, with the boutique's signature gold and cream interior visible">
+            </div>
+        </div>
+    </section>
+    
+    <section class="container">
+        <div class="section-title">
+            <h2>Our <span class="text-secondary">Values</span></h2>
+            <p>These guiding principles shape every decision we make at Éclat</p>
+        </div>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">✧</div>
+                <h3>Exclusivity</h3>
+                <p>We meticulously curate our collections, ensuring each piece meets our exacting standards of quality and uniqueness.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">♡</div>
+                <h3>Sustainability</h3>
+                <p>We partner with designers who share our commitment to ethical sourcing and responsible production.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">✩</div>
+                <h3>Personalization</h3>
+                <p>Our stylists take time to understand your lifestyle, needs, and aspirations to recommend perfect pieces.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="container">
+        <div class="section-title">
+            <h2>The <span class="text-secondary">Éclat</span> Experience</h2>
+        </div>
+        
+        <div class="two-column reverse">
+            <div class="image-column">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b87e30ee-0dd4-40ed-b21f-9f6061e1ad68.png" alt="Elegant showroom interior with dedicated styling suites featuring luxurious seating and mirrored vanity areas for private consultations">
+            </div>
+            <div>
+                <h3>Private Styling Suites</h3>
+                <p>Our client suites offer a discreet environment to explore collections with your dedicated stylist, complete with refreshments and mood lighting tailored to your preferences.</p>
+                
+                <h3>Seasonal Trunk Shows</h3>
+                <p>Exclusive previews of limited-edition collections before they reach the boutique, reserved for our most valued clients.</p>
+                
+                <h3>International Personal Shopping</h3>
+                <p>Our global network allows us to source, customize, and deliver pieces to suit your international lifestyle.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="container">
+        <div class="section-title">
+            <h2>In Their <span class="text-secondary">Words</span></h2>
+            <p>What our cherished clients say about Éclat</p>
+        </div>
+        
+        <div class="testimonial-slider">
+            <div class="testimonial-slide active">
+                <div class="testimonial-text">
+                    Éclat has transformed how I approach my wardrobe. Their stylists have an uncanny ability to select pieces that become instant favorites in my collection. The attention to detail is unmatched.
+                </div>
+                <div class="testimonial-author">- Alexandra D., Client since 2015</div>
+            </div>
+            
+            <div class="testimonial-slide">
+                <div class="testimonial-text">
+                    The personal shopping experience at Éclat is what luxury retail should be. They remember your preferences, your measurements, even your schedule. It's like having a fashion department at your disposal.
+                </div>
+                <div class="testimonial-author">- James R., Client since 2018</div>
+            </div>
+            
+            <div class="testimonial-slide">
+                <div class="testimonial-text">
+                    As someone who travels extensively, I appreciate how Éclat coordinates my looks for different climates and occasions. The peace of mind knowing I'll always be appropriately dressed is priceless.
+                </div>
+                <div class="testimonial-author">- Catherine L., Client since 2016</div>
+            </div>
+            
+            <div class="slider-controls">
+                <div class="slider-dot active" onclick="currentSlide(1)"></div>
+                <div class="slider-dot" onclick="currentSlide(2)"></div>
+                <div class="slider-dot" onclick="currentSlide(3)"></div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Éclat</div>
+            <p class="italic">Redefining luxury retail since 2010</p>
+            
+            <div class="footer-links">
+                <a href="#" class="footer-link">Collections</a>
+                <a href="#" class="footer-link">Services</a>
+                <a href="#" class="footer-link">Our Story</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+            
+            <div class="social-icons">
+                <div class="social-icon">f</div>
+                <div class="social-icon">in</div>
+                <div class="social-icon">ig</div>
+                <div class="social-icon">p</div>
+            </div>
+            
+            <p class="copyright">© 2025 Éclat. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+        
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+        
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+        
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("testimonial-slide");
+            let dots = document.getElementsByClassName("slider-dot");
+            
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].classList.remove("active");
+            }
+            
+            for (i = 0; i < dots.length; i++) {
+                dots[i].classList.remove("active");
+            }
+            
+            slides[slideIndex-1].classList.add("active");
+            dots[slideIndex-1].classList.add("active");
+        }
+        
+        // Auto slide change every 5 seconds
+        setInterval(function() {
+            plusSlides(1);
+        }, 5000);
+    </script>
+</body>
+</html>
+
